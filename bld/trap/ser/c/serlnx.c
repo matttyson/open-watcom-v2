@@ -95,9 +95,13 @@ unsigned GetTimerTicks( void )
 }
 
 
+/**
+ * Studying the dos code suggests this should only
+ * flush the input buffer.
+ */
 void ClearCom( void )
 {
-    tcflush( ComPort, TCIOFLUSH );
+    tcflush( ComPort, TCIFLUSH );
 }
 
 
