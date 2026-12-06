@@ -105,9 +105,19 @@ void ClearCom( void )
 }
 
 
+static void FlushBlockBuff ( void )
+{
+    write( ComPort, BlockBuff, BlockIndex );
+    tcdrain( ComPort );
+    BlockIndex = 0;
+}
+
 void SendByte( int value )
 {
     if( BlockIndex >= 0 ) {
+        if ( BlockIndex >= (int)sizeof(BlockBuff) ) {
+            FlushBlockBuff();
+        }
         BlockBuff[BlockIndex++] = value;
     } else {
         write( ComPort, &value, 1 );
@@ -123,8 +133,7 @@ void StartBlockTrans( void )
 void StopBlockTrans( void )
 {
     if( BlockIndex > 0 ) {
-        write( ComPort, BlockBuff, BlockIndex );
-        tcdrain( ComPort );
+        FlushBlockBuff();
     }
     BlockIndex = -1;
 }
