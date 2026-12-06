@@ -95,7 +95,7 @@ bool Session( void )
         In[0].len = GetPacket();
         In[0].ptr = p = GetPacketBuffPtr();
         _DBG(("Session got request "));
-        want_return = RemotePktDecodeNoReply( p );
+        want_return = ! RemotePktDecodeNoReply( p );
         req = TRP_REQUEST( In );
         switch( req ) {
         case REQ_PROG_KILL:

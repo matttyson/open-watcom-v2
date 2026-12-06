@@ -71,12 +71,12 @@ static trap_elen DoAccess( void )
     _DBG_Writeln( "StartPacket" );
     StartPacket();
     /* Tell the server if we're not expecting anything back */
-    RemotePktEncodeNoReply( In_Mx_Ptr, ( Out_Mx_Num == 0 ) );
+    RemotePktEncodeNoReply( (void *) In_Mx_Ptr[0].ptr, ( Out_Mx_Num == 0 ) );
     for( i = 0; i < In_Mx_Num; ++i ) {
         _DBG_Writeln( "AddPacket" );
         AddPacket( In_Mx_Ptr[i].ptr, In_Mx_Ptr[i].len );
     }
-    RemotePktDecodeNoReply( In_Mx_Ptr );
+    RemotePktDecodeNoReply( (void *)In_Mx_Ptr[0].ptr );
     _DBG_Writeln( "PutPacket" );
     PutPacket();
     if( Out_Mx_Num != 0 ) {

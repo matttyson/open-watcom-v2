@@ -117,7 +117,7 @@ bool Session( void )
         Out_Mx_Ptr = &Out[0];
         In_Mx_Num = 1;
         Out_Mx_Num = 1;
-        want_return = RemotePktDecodeNoReply( In_Mx_Ptr );
+        want_return = ! RemotePktDecodeNoReply( (void*)In_Mx_Ptr[0].ptr );
         req = TRP_REQUEST( In );
         switch( req ) {
         case REQ_CONNECT:

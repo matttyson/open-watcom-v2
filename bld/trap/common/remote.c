@@ -51,11 +51,11 @@ static trap_retval DoRequest( void )
     _DBG_EnterFunc( "DoRequest" );
     StartPacket();
     /* Tell the server we're not expecting anything back */
-    RemotePktEncodeNoReply( In_Mx_Ptr, ( Out_Mx_Num == 0 ) );
+    RemotePktEncodeNoReply( (void*)In_Mx_Ptr[0].ptr, ( Out_Mx_Num == 0 ) );
     for( i = 0; i < In_Mx_Num; ++i ) {
         AddPacket( In_Mx_Ptr[i].ptr, In_Mx_Ptr[i].len );
     }
-    RemotePktDecodeNoReply( In_Mx_Ptr );
+    RemotePktDecodeNoReply( (void*)In_Mx_Ptr[0].ptr );
     result = PutPacket();
     if( result != TRAP_REQUEST_FAILED ) {
         result = 0;
