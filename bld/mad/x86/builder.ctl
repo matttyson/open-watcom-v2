@@ -48,6 +48,7 @@ set PROJDIR=<CWD>
     <CCCMD> rdos386/<PROJNAME>.sym    "<OWRELROOT>/rdos/"
 
     <CCCMD> ntx64/<PROJNAME>.dll      "<OWRELROOT>/binnt64/"
+    <CCCMD> linuxx64/<PROJNAME>.so    "<OWRELROOT>/binl64/"
 
 [ BLOCK . . ]
 
