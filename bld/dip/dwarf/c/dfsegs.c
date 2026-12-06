@@ -274,9 +274,17 @@ void    SortSegReal( seg_list *ctl )
         blk_count = SEG_PER_BLK;
     } else {
         seg_entry      *info;
+        seg_blk_head   *blk_new;
+        size_t          info_diff;
 
         info = blk->info;
-        blk = DCRealloc( blk, PTRDIFF( INFO_ITEM( info, blk_count ), blk ) );
+        info_diff = PTRDIFF( info, blk );
+        blk_new = DCRealloc( blk, PTRDIFF( INFO_ITEM( info, blk_count ), blk ) );
+        if (blk_new != NULL) {
+            /* blk->info points into blk's own allocation. re-base it as it may have moved */
+            blk_new->info = (seg_entry *) ( (char * )blk_new + info_diff );
+            blk = blk_new;
+        }
         ctl->head = blk;
     }
     while( blk != NULL ) {
