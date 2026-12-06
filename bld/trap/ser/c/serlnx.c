@@ -31,8 +31,9 @@
 ****************************************************************************/
 
 
-#include <i86.h>
 #include <string.h>
+#include <limits.h>
+#include <time.h>
 #include <termios.h>
 #include <unistd.h>
 #include <fcntl.h>
@@ -54,7 +55,7 @@ static bool                                    HadError;
 static char                                    BlockBuff[300];
 static int                                     BlockIndex;
 
-static clock_t                          start_clock;
+static unsigned long                    start_clock;
 
 static speed_t Rate[] = {
     #define BAUD_ENTRY(x,v,d)   B ## x,
@@ -64,15 +65,33 @@ static speed_t Rate[] = {
 };
 
 
+/*
+ * The timer in here needs to advance in milliseconds, monotonically
+ *
+ * clock() can't be used as it doesn't advance when blocked in a system call
+ */
+static unsigned long GetMilliseconds( void )
+{
+    struct timespec ts;
+    unsigned long mstime;
+
+    clock_gettime( CLOCK_MONOTONIC, &ts );
+
+    mstime = ts.tv_sec * 1000UL + ts.tv_nsec / 1000000UL;
+
+    return mstime;
+}
+
+
 void ResetTimerTicks( void )
 {
-    start_clock = clock();
+    start_clock = GetMilliseconds();
 }
 
 
 unsigned GetTimerTicks( void )
 {
-    return( clock() - start_clock );
+    return( (unsigned)( GetMilliseconds() - start_clock ) );
 }
 
 
